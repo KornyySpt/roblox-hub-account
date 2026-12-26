@@ -1,0 +1,50 @@
+# Every push to main builds the installer, puts it in the release of the
+# current version, and updates the download site.
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: publish
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist -- --publish never
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          gh release view "$tag" || gh release create "$tag" --target "$GITHUB_SHA" --title "Roblox Hub Account $tag" --notes ""
+          gh release upload "$tag" dist/RHA-Setup.exe --clobber
+
+  site:
+    needs: installer
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/build-site.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

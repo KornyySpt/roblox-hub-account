@@ -1,0 +1,56 @@
+{
+  "name": "roblox-hub-account",
+  "productName": "Roblox Hub Account",
+  "version": "1.0.0",
+  "description": "Launch several Roblox accounts side by side.",
+  "author": "RHA",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test test/unit.test.js",
+    "test:ui": "node test/ui.js",
+    "icons": "node scripts/make-icons.js",
+    "dist": "electron-builder --win --x64",
+    "site": "node scripts/build-site.js"
+  },
+  "dependencies": {
+    "koffi": "3.5.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/baloo-2": "^6.0.0",
+    "@fontsource-variable/baloo-bhaijaan-2": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "optionalDependencies": {
+    "@koromix/koffi-win32-x64": "3.5.1"
+  },
+  "build": {
+    "appId": "app.rha.hub",
+    "productName": "Roblox Hub Account",
+    "files": [
+      "src/**",
+      "node_modules/**",
+      "!node_modules/@koromix/koffi-linux*/**",
+      "!node_modules/koffi/doc/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "createDesktopShortcut": true,
+      "artifactName": "RHA-Setup.${ext}"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}

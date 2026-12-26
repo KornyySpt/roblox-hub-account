@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.rbxcdn.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Roblox Hub Account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="fly"></div>
+  <canvas id="particles"></canvas>
+  <svg class="hill back" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 90Q180 10 400 80T820 60T1200 84V200H0Z"/></svg>
+  <svg class="hill front" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 110Q220 60 480 116T900 104T1200 100V200H0Z"/></svg>
+  <div class="props"></div>
+</div>
+
+<div class="drag"></div>
+<header>
+  <div class="logo"></div>
+  <div class="brand"><h1>Roblox Hub Account</h1><p class="event" id="event"></p></div>
+  <button class="btn soft" id="langBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3Q6 12 12 21Q18 12 12 3"/></svg><span id="langName"></span></button>
+  <button class="btn soft" id="settingsBtn"><svg viewBox="0 0 24 24"><path d="M4 7H13M19 7H20M4 17H5M11 17H20"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span></span></button>
+</header>
+<div class="garland" aria-hidden="true"></div>
+
+<main id="home">
+  <div class="grid" id="grid"></div>
+  <section class="empty" id="empty" hidden>
+    <div class="logo big"></div>
+    <h2 data-t="emptyTitle"></h2><p data-t="emptyText"></p>
+    <button class="btn main" data-add data-t="addAccount"></button>
+  </section>
+</main>
+<div class="dock" id="dock">
+  <button class="btn quiet" id="stopAll" data-t="stopAll"></button>
+  <button class="btn main large" id="launchAll"></button>
+</div>
+
+<main id="settings" hidden>
+  <div class="panels">
+    <section class="panel">
+      <h2 data-t="tileSize"></h2>
+      <input type="range" id="tileSize" min="130" max="280" step="5">
+      <div class="sizes" id="sizePreview" aria-hidden="true"></div>
+    </section>
+    <section class="panel">
+      <h2 data-t="shortcuts"></h2><p class="hint" id="shortcutsHint"></p>
+      <ul class="rows" id="shortcutList"></ul>
+    </section>
+    <section class="panel wide">
+      <h2 data-t="theme"></h2>
+      <div class="themes" id="themes"></div>
+      <label class="row"><span data-t="animations"></span><input type="checkbox" class="switch" id="animations"></label>
+    </section>
+    <section class="panel wide">
+      <h2 data-t="launching"></h2>
+      <label class="row"><span data-t="delay"></span><output id="delayOut"></output><input type="range" id="launchDelay" min="0" max="30"></label>
+      <label class="row"><span><span data-t="separate"></span><small data-t="separateHint"></small></span><input type="checkbox" class="switch" id="separateAccounts"></label>
+      <label class="row"><span data-t="tray"></span><input type="checkbox" class="switch" id="closeToTray"></label>
+    </section>
+    <p class="legal"><span data-t="unofficial"></span> <span id="version"></span></p>
+  </div>
+</main>
+
+<dialog id="langDialog" aria-labelledby="langTitle"><h2 id="langTitle" data-t="language"></h2><div class="langs" id="langs"></div></dialog>
+
+<dialog id="editor" aria-labelledby="editorTitle">
+  <h2 id="editorTitle" data-t="customize"></h2>
+  <div class="edit">
+    <div class="preview" id="preview"><img alt=""></div>
+    <div class="fields">
+      <label><span data-t="nickname"></span><input type="text" id="nickname" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      <div><span class="label" data-t="background"></span><div class="swatches" id="swatches"></div></div>
+      <div><label for="gameSearch" data-t="startsIn"></label>
+        <div class="game current" id="currentGame"></div>
+        <input type="search" id="gameSearch" autocomplete="off" spellcheck="false">
+        <div class="results" id="results" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <footer><button class="btn quiet danger" id="removeBtn" data-t="remove"></button><button class="btn main" id="editorDone" data-t="done"></button></footer>
+</dialog>
+
+<dialog id="confirm"><p id="confirmText"></p><footer><button class="btn quiet" value="no" data-t="cancel"></button><button class="btn main" id="confirmYes" data-t="remove"></button></footer></dialog>
+
+<div class="toasts" id="toasts" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
